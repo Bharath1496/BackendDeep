@@ -20,4 +20,21 @@ public class OrderController {
 
         return "Order event submitted to Kafka: " + orderId;
     }
+
+    @PostMapping("/partitioned/{orderId}")
+    public String createPartitionedOrder(@PathVariable String orderId) {
+
+        orderProducer.sendPartitionedOrderEvent(orderId);
+
+        return "Partitioned order event submitted: " + orderId;
+    }
+
+    @PostMapping("/{orderId}/event/{event}")
+    public String publishOrderEvent(@PathVariable String orderId,@PathVariable String event) {
+
+        orderProducer.sendOrderLifecycleEvents(orderId, event);
+
+        return "Event submitted: " + event;
+    }
+
 }
