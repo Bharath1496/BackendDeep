@@ -63,10 +63,8 @@ public class OrderProducer {
             if (exception == null) {
                 System.out.println("Event: " + event);
                 System.out.println("Key: " + orderId);
-                System.out.println("Partition: " +
-                        result.getRecordMetadata().partition());
-                System.out.println("Offset: " +
-                        result.getRecordMetadata().offset());
+                System.out.println("Partition: " + result.getRecordMetadata().partition());
+                System.out.println("Offset: " + result.getRecordMetadata().offset());
             } else {
                 System.err.println("Failed: " + exception.getMessage());
             }
