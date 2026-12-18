@@ -14,22 +14,62 @@ public class OrderProducer {
         this.kafkaTemplate = kafkaTemplate;
     }
 
+//    public void sendOrderEvent(String orderId) {
+//
+//        String message = "Order Created: " + orderId;
+//
+//        kafkaTemplate.send(TOPIC, orderId, message)
+//                .whenComplete((result, exception) -> {
+//
+//                    if (exception == null) {
+//                        System.out.println("Message sent successfully: " + message);
+//
+//                        System.out.println("Partition: " +result.getRecordMetadata().partition());
+//
+//                        System.out.println("Offset: " +result.getRecordMetadata().offset());
+//
+//                    } else {
+//                        System.err.println("Failed to send message: " +exception.getMessage());
+//                    }
+//                });
+//    }
+
     public void sendOrderEvent(String orderId) {
 
         String message = "Order Created: " + orderId;
 
+        System.out.println("Initiating Kafka message delivery: " + message);
+
         kafkaTemplate.send(TOPIC, orderId, message)
                 .whenComplete((result, exception) -> {
 
-                    if (exception == null) {
-                        System.out.println("Message sent successfully: " + message);
+                    if (exception != null) {
 
-                        System.out.println("Partition: " +result.getRecordMetadata().partition());
+                        System.err.println(
+                                "Kafka delivery failed for order: " + orderId
+                        );
 
-                        System.out.println("Offset: " +result.getRecordMetadata().offset());
+                        System.err.println(
+                                "Reason: " + exception.getMessage()
+                        );
 
                     } else {
-                        System.err.println("Failed to send message: " +exception.getMessage());
+
+                        System.out.println(
+                                "Kafka delivery successful for order: " + orderId
+                        );
+
+                        System.out.println(
+                                "Topic: " + result.getRecordMetadata().topic()
+                        );
+
+                        System.out.println(
+                                "Partition: " + result.getRecordMetadata().partition()
+                        );
+
+                        System.out.println(
+                                "Offset: " + result.getRecordMetadata().offset()
+                        );
                     }
                 });
     }
